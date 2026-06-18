@@ -1,0 +1,9 @@
+services:
+  - type: static_site
+    name: portfolio-site
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist/ntsako-portfolio/browser
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
