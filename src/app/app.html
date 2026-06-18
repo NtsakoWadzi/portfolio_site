@@ -1,0 +1,94 @@
+<main>
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="brand" href="#home">{{ profile.name }}</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ profile.location }} based {{ profile.role }}</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="lead">{{ profile.summary }}</p>
+      <div class="actions">
+        <a class="button primary" href="mailto:{{ profile.email }}">Contact me</a>
+        <a class="button secondary" href="/Ntsako_Vukela.pdf" target="_blank" rel="noopener">
+          View CV
+        </a>
+      </div>
+    </div>
+
+    <aside class="resume-panel" aria-label="Resume preview">
+      <div class="resume-header">
+        <span>Resume</span>
+        <a href="/Ntsako_Vukela.pdf" download>Download PDF</a>
+      </div>
+      <iframe title="Ntsako Vukela CV preview" src="/Ntsako_Vukela.pdf#toolbar=0"></iframe>
+    </aside>
+  </section>
+
+  <section class="section split" id="skills">
+    <div>
+      <p class="eyebrow">Technical Toolkit</p>
+      <h2>Full-stack foundations across web, APIs, and databases.</h2>
+    </div>
+    <div class="skill-area">
+      <div class="chip-list" aria-label="Programming and database skills">
+        @for (skill of skills; track skill) {
+          <span class="chip">{{ skill }}</span>
+        }
+      </div>
+      <div class="platforms">
+        @for (platform of platforms; track platform) {
+          <span>{{ platform }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <p class="eyebrow">Experience</p>
+    <article class="timeline-item">
+      <div class="item-meta">
+        <span>{{ experience.dates }}</span>
+      </div>
+      <div class="item-body">
+        <h2>{{ experience.title }}</h2>
+        <p class="company">{{ experience.company }}</p>
+        <ul>
+          @for (point of experience.points; track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="section split">
+    <div>
+      <p class="eyebrow">Education</p>
+      <h2>{{ education.title }}</h2>
+      <p class="company">{{ education.school }} | {{ education.dates }}</p>
+      <p>{{ education.summary }}</p>
+    </div>
+    <div class="coursework">
+      @for (item of coursework; track item) {
+        <p>{{ item }}</p>
+      }
+    </div>
+  </section>
+
+  <section class="contact-band" id="contact">
+    <div>
+      <p class="eyebrow">Available for Software Development Roles</p>
+      <h2>Let's build practical, reliable web systems.</h2>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+      <a href="tel:{{ profile.phone }}">{{ profile.phone }}</a>
+    </div>
+  </section>
+</main>
